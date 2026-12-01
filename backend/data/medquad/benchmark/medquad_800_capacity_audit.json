@@ -1,0 +1,61 @@
+{
+  "total_questions_audited": 800,
+  "audit_duration_seconds": 44.27,
+  "token_statistics": {
+    "minimum_prompt_tokens": 622,
+    "maximum_prompt_tokens": 22952,
+    "average_prompt_tokens": 3759.34,
+    "median_prompt_tokens": 3064.0,
+    "p95_prompt_tokens": 8424.4,
+    "p99_prompt_tokens": 15360.09
+  },
+  "character_statistics": {
+    "minimum_prompt_chars": 3190,
+    "maximum_prompt_chars": 131742,
+    "average_prompt_chars": 20368.4,
+    "median_prompt_chars": 16230.5
+  },
+  "word_statistics": {
+    "minimum_prompt_words": 515,
+    "maximum_prompt_words": 18930,
+    "average_prompt_words": 3113.44,
+    "median_prompt_words": 2504.0
+  },
+  "overflow_threshold_counts": {
+    "exceeding_4096_tokens": {
+      "count": 271,
+      "pct": 33.88
+    },
+    "exceeding_8192_tokens": {
+      "count": 45,
+      "pct": 5.62
+    },
+    "exceeding_16384_tokens": {
+      "count": 6,
+      "pct": 0.75
+    },
+    "exceeding_32768_tokens": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "peak_prompt_record": {
+    "index": 19,
+    "record_id": "medquad_cancergov_0000003_4_0000003_4-7",
+    "question": "What are the treatments for Childhood Rhabdomyosarcoma ?",
+    "source": "CancerGov",
+    "qtype": "treatment",
+    "focus": "Childhood Rhabdomyosarcoma",
+    "char_len": 131742,
+    "word_len": 18930,
+    "token_len": 22952
+  },
+  "context_capacity_evaluation": {
+    "max_prompt_tokens": 22952,
+    "output_generation_tokens_buffer": 256,
+    "peak_total_request_budget": 23208,
+    "num_ctx_32768_sufficient": true,
+    "all_800_prompts_fit_in_32768": true,
+    "all_800_prompts_fit_including_output_buffer": true
+  }
+}

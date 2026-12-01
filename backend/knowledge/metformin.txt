@@ -1,0 +1,7 @@
+Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.
+
+Administration of iodinated contrast media alongside metformin carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA).
+
+Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.
+
+Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m² or in patients suffering from severe chronic kidney disease.

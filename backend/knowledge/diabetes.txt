@@ -1,0 +1,7 @@
+Diabetes mellitus is a metabolic disorder characterized by chronic hyperglycemia resulting from defects in insulin secretion, insulin action, or both.
+
+Type 1 diabetes involves autoimmune destruction of pancreatic beta cells leading to absolute insulin deficiency requiring daily exogenous insulin administration.
+
+Type 2 diabetes involves progressive insulin resistance combined with secretor defect, managed by lifestyle modifications, metformin, SGLT2 inhibitors, and GLP-1 receptor agonists.
+
+Common symptoms of uncontrolled diabetes include polyuria, polydipsia, unexplained weight loss, blurred vision, and delayed wound healing.

@@ -1,0 +1,3072 @@
+[
+  {
+    "id": "run-ac2cf5",
+    "timestamp": "2026-08-19T11:00:15.482358Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 42,
+        "outputSummary": "Retrieved 10 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 631,
+        "outputSummary": "Generated outputs via [mock] in 631ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 5758,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 6491,
+        "outputSummary": "Experiment run-ac2cf5 finalized in 6491ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "similarityScore": 0.6575,
+            "sourceText": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.6575,
+            "matchedEvidence": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+            "matchedEvidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "entailmentScore": 0.6575,
+            "contradictionScore": 0.2917,
+            "neutralScore": 0.0508,
+            "confidence": 0.6575
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "CONTRADICTION",
+            "evidenceId": "combined_context",
+            "similarityScore": 0.9991,
+            "sourceText": "develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9991,
+            "matchedEvidence": "Combined Evidence Context",
+            "matchedEvidenceId": "combined_context",
+            "entailmentScore": 0.0,
+            "contradictionScore": 0.9991,
+            "neutralScore": 0.0009,
+            "confidence": 0.9991
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 50.0,
+          "faithfulness": 0.5,
+          "confidence": 0.8283,
+          "latency": 312,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 1
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "similarityScore": 0.8199,
+            "sourceText": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8199,
+            "matchedEvidence": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+            "matchedEvidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "entailmentScore": 0.8199,
+            "contradictionScore": 0.1419,
+            "neutralScore": 0.0381,
+            "confidence": 0.8199
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "CONTRADICTION",
+            "evidenceId": "combined_context",
+            "similarityScore": 0.9991,
+            "sourceText": "develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9991,
+            "matchedEvidence": "Combined Evidence Context",
+            "matchedEvidenceId": "combined_context",
+            "entailmentScore": 0.0,
+            "contradictionScore": 0.9991,
+            "neutralScore": 0.0009,
+            "confidence": 0.9991
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 50.0,
+          "faithfulness": 0.5,
+          "confidence": 0.9095,
+          "latency": 311,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 1
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-medquad_niddk_0000035_0000035-8",
+        "source": "MedQuAD [NIDDK] (Diagnosis of Diabetes and Prediabetes)",
+        "text": "A major research study, the Diabetes Prevention Program (DPP), proved that people with prediabetes were able to sharply reduce their risk of developing diabetes during the study by losing 5 to 7 percent of their body weight through dietary changes and increased physical activity.\n                \nStudy participants followed a low-fat, low-calorie diet and engaged in regular physical activity, such as walking briskly five times a week for 30 minutes. These strategies worked well for both men and women in all racial and ethnic groups, but were especially effective for participants age 60 and older. A follow-up study, the Diabetes Prevention Program Outcomes Study (DPPOS), showed losing weight and being physically active provide lasting results. Ten years after the DPP, modest weight loss delayed onset of type 2 diabetes by an average of 4 years.\n                \nThe diabetes medication metformin also lowers the risk of type 2 diabetes in people with prediabetes, especially those who are younger and heavier and women who have had gestational diabetes. The DPPOS showed that metformin delayed type 2 diabetes by 2 years. People at high risk should ask their health care provider if they should take metformin to prevent type 2 diabetes. Metformin is a medication that makes insulin work better and can reduce the risk of type 2 diabetes.\n                \nMore information about insulin resistance, the DPP, or how to lower risk for type 2 diabetes is provided in the NIDDK health topics:\n                \n- Am I at Risk for Type 2 Diabetes?  - Diabetes Prevention Program (DPP)  - Insulin Resistance and Prediabetes\n                \nAdditional information about the DPP, funded under NIH clinical trial number NCT00004992, and the DPPOS, funded under NIH clinical trial number NCT00038727, can be found at www.bsc.gwu.edu/dpp.\n                \nAs part of its Small Steps, Big Rewards campaign, the National Diabetes Education Program (NDEP) offers several booklets about preventing type 2 diabetes, including information about setting goals, tracking progress, implementing a walking program, and finding additional resources. These materials are available at www.ndep.nih.gov or by calling the NDEP at 1888693NDEP (18886936337).",
+        "relevance": 0.3906
+      },
+      {
+        "id": "ev-medquad_ninds_0000126_0000126-2",
+        "source": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+        "text": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+        "relevance": 0.3547
+      },
+      {
+        "id": "ev-medquad_nhlbi_0000053_0000053-4",
+        "source": "MedQuAD [NHLBI] (Disseminated Intravascular Coagulation)",
+        "text": "Disseminated intravascular coagulation (DIC) is the result of an underlying disease or condition. People who have one or more of the following conditions are most likely to develop DIC:\n                \nSepsis (an infection in the bloodstream)\n                \nSurgery and trauma\n                \nCancer\n                \nSerious complications of pregnancy and childbirth\n                \nPeople who are bitten by poisonous snakes (such as rattlesnakes and other vipers), or those who have frostbite or burns, also are at risk for DIC.",
+        "relevance": 0.3423
+      },
+      {
+        "id": "ev-medquad_cdc_0000087_0000087-2",
+        "source": "MedQuAD [CDC] (Crimean-Congo Hemorrhagic Fever (CCHF))",
+        "text": "The onset of CCHF is sudden, with initial signs and symptoms including headache, high fever, back pain, joint pain, stomach pain, and vomiting. Red eyes, a flushed face, a red throat, and petechiae (red spots) on the palate are common. Symptoms may also include jaundice, and in severe cases, changes in mood and sensory perception. \n                \nAs the illness progresses, large areas of severe bruising, severe nosebleeds, and uncontrolled bleeding at injection sites can be seen, beginning on about the fourth day of illness and lasting for about two weeks. In documented outbreaks of CCHF, fatality rates in hospitalized patients have ranged from 9% to as high as 50%. \n                \nThe long-term effects of CCHF infection have not been studied well enough in survivors to determine whether or not specific complications exist. However, recovery is slow.",
+        "relevance": 0.3412
+      },
+      {
+        "id": "ev-medquad_gard_0003646_0003646-2",
+        "source": "MedQuAD [GARD] (Livedoid vasculopathy)",
+        "text": "How might livedoid vasculopathy be treated? Treatment of livedoid vasculopathy aims to reduce pain, ulceration and scarring. General treatment measures may involve protecting the skin from injury and irritants, removing dead tissue from the ulcers, treating infection with antibiotics, elevating legs, compression therapy, and avoiding smoking and hormonal contraceptives. Treatments will also be given to address any co-occurring conditions such as lupus or thrombophilia. Drugs that aim to improve blood flow or prevent blood clotting may also be considered. Examples of these treatments, include: Antiplatelet agents (e.g. aspirin, dipyridamole) Fibrinolytic agents (e.g. danazol, tissue plasminogen activator) Anticoagulant agents (e.g. subcutaneous heparin injections, oral warfarin) Pentoxifylline Low-dose danazol (200 mg/day orally) Hyperbaric oxygen Pulsed intravenous immunoglobulin Iloprost Ketanserin Psoralen plus ultraviolet A (PUVA) therapy Niacin (nicotinic acid) Sulfapyridine Guanethidine Currently there are no established guidelines for treatment. Decisions for treatment are made based on the clinicians clinical experience and specific patient characteristics. We strongly recommend that you discuss this information and your treatment options further with a trusted healthcare professional.",
+        "relevance": 0.3397
+      },
+      {
+        "id": "ev-medquad_cdc_0000092_0000092-5",
+        "source": "MedQuAD [CDC] (Chapare Hemorrhagic Fever (CHHF))",
+        "text": "Supportive therapy is important in CHHF. This includes: \n    \n    - maintenance of hydration \n    - management of shock \n    - sedation \n    - pain relief \n    - usual precautions for patients with bleeding disorders \n    - transfusions (when necessary) \n    \n   \nUse of convalescent plasma therapy for treatment of AHF reduces mortality significantly and anecdotal evidence shows that the antiviral drug ribavirin may also hold promise for treating AHF. Ribavirin has also been considered for preventing development of disease in people exposed to other arenaviruses. \n   Recovery \n   \nThe precise mortality of CHHF is unknown and the only described case was fatal. \n   \nPatients who have suffered from other arenaviruses may continue to excrete virus in urine or semen for weeks after recovery. For this reason, these fluids should be monitored for infectivity, since convalescent patients have the potential to infect others (particularly sexual partners) via these fluids.",
+        "relevance": 0.3315
+      },
+      {
+        "id": "ev-medquad_cdc_0000266_0000266-5",
+        "source": "MedQuAD [CDC] (Lujo Hemorrhagic Fever (LUHF))",
+        "text": "Supportive therapy is important in Lujo hemorrhagic fever. This includes: \n    \n    - maintenance of hydration \n    - management of shock \n    - sedation \n    - pain relief \n    - usual precautions for patients with bleeding disorders \n    - transfusions (when necessary) \n    \n   \nTreatment of arenavirus hemorrhagic fevers with convalescent plasma therapy reduces mortality significantly and anectodal evidence from the only surviving Lujo patient shows that the antiviral drug ribavirin may hold promise in the treatment of LUHF. Ribavirin has been considered for preventing development of disease in people exposed to other arenaviruses. \n   Recovery \n   \nThe precise mortality of LUHF is unknown, but 4 of 5 described cases were fatal. \n   \nPatients who have suffered from other arenaviruses may excrete virus in urine or semen for weeks after recovery. For this reason, these fluids should be monitored for infectivity, since convalescent patients have the potential to infect others (particularly sexual partners) via these fluids.",
+        "relevance": 0.3176
+      },
+      {
+        "id": "ev-medquad_ninds_0000211_0000211-3",
+        "source": "MedQuAD [NINDS] (Narcolepsy)",
+        "text": "None of the currently available medications enables people with narcolepsy to consistently maintain a fully normal state of alertness. But EDS and cataplexy, the most disabling symptoms of the disorder, can be controlled in most patients with drug treatment. Often the treatment regimen is modified as symptoms change. Whatever the age of onset, patients find that the symptoms tend to get worse over the two to three decades after the first symptoms appear. Many older patients find that some daytime symptoms decrease in severity after age 60.",
+        "relevance": 0.3173
+      },
+      {
+        "id": "ev-medquad_cdc_0000354_0000354-1",
+        "source": "MedQuAD [CDC] (Rocky Mountain Spotted Fever (RMSF))",
+        "text": "The first symptoms of Rocky Mountain spotted fever (RMSF) typically begin 2-14 days after the bite of an infected tick. A tick bite is usually painless and about half of the people who develop RMSF do not remember being bitten. The disease frequently begins as a sudden onset of fever and headache and most people visit a healthcare provider during the first few days of symptoms. Because early symptoms may be non-specific, several visits may occur before the diagnosis of RMSF is made and correct treatment begins. The following is a list of symptoms commonly seen with this disease, however, it is important to note that few people with the disease will develop all symptoms, and the number and combination of symptoms varies greatly from person to person. \n \n - Fever  \n - Rash (occurs 2-5 days after fever, may be absent in some cases; see below) \n - Headache  \n - Nausea  \n - Vomiting  \n - Abdominal pain (may mimic appendicitis or other causes of acute abdominal pain)  \n - Muscle pain  \n - Lack of appetite  \n - Conjunctival injection (red eyes)  \n \n                \nRMSF is a serious illness that can be fatal in the first eight days of symptoms if not treated correctly, even in previously healthy people. The progression of the disease varies greatly. Patients who are treated early may recover quickly on outpatient medication, while those who experience a more severe course may require intravenous antibiotics, prolonged hospitalization or intensive care. \n                \n \nRash \n                \nWhile most people with RMSF (90%) have some type of rash during the course of illness, some people do not develop the rash until late in the disease process, after treatment should have already begun.  Approximately 10% of RMSF patients never develop a rash. It is important for physicians to consider RMSF if other signs and symptoms support a diagnosis, even if a rash is not present. \n                \nA classic case of RMSF involves a rash that first appears 2-5 days after the onset of fever as small, flat, pink, non-itchy spots (macules) on the wrists, forearms, and ankles and spreads to include the trunk and sometimes the palms and soles.  Often the rash varies from this description and people who fail to develop a rash, or develop an atypical rash, are at increased risk of being misdiagnosed. \n                \nThe red to purple, spotted (petechial) rash of RMSF is usually not seen until the sixth day or later after onset of symptoms and occurs in 35-60% of patients with the infection. This is a sign of progression to severe disease, and every attempt should be made to begin treatment before petechiae develop. \n                \nFigure 1a and 1b: Examples of an early-stage rash in an RMSF patient. \n \n  \n   \n     \n    \n   \n  \n  \n   \n     \n    \n   \n  \n \n \n   \n  \n \n                \n  \n \n                \n \nLong-term Health Problems \n                \nPatients who had a particularly severe infection requiring prolonged hospitalization may have long-term health problems caused by this disease. Rickettsia rickettsii infects the endothelial cells that line the blood vessels. The damage that occurs in the blood vessels results in a disease process called a \"vasculitis\", and bleeding or clotting in the brain or other vital organs may occur. Loss of fluid from damaged vessels can result in loss of circulation to the extremities and damaged fingers, toes or even limbs may ultimately need to be amputated. Patients who suffer this kind of severe vasculitis in the first two weeks of illness may also be left with permanent long-term health problems such as profound neurological deficits, or damage to internal organs. Those who do not have this kind of vascular damage in the initial stages of the disease typically recover fully within several days to months. \n                \n \nInfection in Children \n                \nChildren with RMSF infection may experience nausea, vomiting, and loss of appetite. Children are less likely to report a headache, but more likely to develop an early rash than adults. Other frequently observed signs and symptoms in children with RMSF are abdominal pain, altered mental status, and conjunctival injection. Occasionally, symptoms like cough, sore throat, and diarrhea may be seen, and can lead to misdiagnosis. \n                \nFor more in-depth information about signs and symptoms of RMSF, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nPhysician Diagnosis \n                \nThere are several aspects of RMSF that make it challenging for healthcare providers to diagnose and treat. The symptoms of RMSF vary from patient to patient and can easily resemble other, more common diseases. Treatment for this disease is most effective at preventing death if started in the first five days of symptoms. Diagnostic tests for this disease, especially tests based on the detection of antibodies, will frequently appear negative in the first 7-10 days of illness. Due to the complexities of this disease and the limitations of currently available diagnostic tests, there is no test available at this time that can provide a conclusive result in time to make important decisions about treatment. \n                \nFor this reason, healthcare providers must use their judgment to treat patients based on clinical suspicion alone. Healthcare providers may find important information in the patient\u2019s history and physical examination that may aid clinical suspicion. Information such as recent tick bites, exposure to high grass and tick-infested areas, contact with dogs, similar illnesses in family members or pets, or history of recent travel to areas of high incidence can be helpful in making the diagnosis. Also, information about the presence of symptoms such as fever and rash may be helpful. The healthcare provider may also look at routine blood tests, such as a complete blood cell count or a chemistry panel. Clues such as a low platelet count (thrombocytopenia), low sodium levels (hyponatremia), or elevated liver enzyme levels are often helpful predictors of RMSF but may not be present in all patients. After a suspect diagnosis is made on clinical suspicion and treatment has begun, specialized laboratory testing should be used to confirm the diagnosis of RMSF. \n  \n  \n   \n  \n \n                \n \nLaboratory Confirmation \n                \nR. rickettsii infects the endothelial cells that line blood vessels, and does not circulate in large numbers in the blood unless the patient has progressed to a very severe phase of infection. For this reason, blood specimens (whole blood, serum) are not always useful for detection of the organism through polymerase chain reaction (PCR) or culture. If the patient has a rash, PCR or immunohistochemical (IHC) staining can be performed on a skin biopsy taken from the rash site. This test can often deliver a rapid result. These tests have good sensitivity (70%) when applied to tissue specimens collected during the acute phase of illness and before antibiotic treatment has been started, but a negative result should not be used to guide treatment decisions. PCR, culture, and IHC can also be applied to autopsy specimens (liver, spleen, kidney, etc) collected after a patient dies. Culture of R. rickettsii is only available at specialized laboratories; routine hospital blood cultures cannot detect R. rickettsii. \n                \nDuring RMSF infection, a patient\u2019s immune system develops antibodies to R. rickettsii, with detectable antibody titers usually observed by 7-10 days after illness onset. It is important to note that antibodies are not detectable in the first week of illness in 85% of patients, and a negative test during this time does not rule out RMSF as a cause of illness. \n                \nThe gold standard serologic test for diagnosis of RMSF is the indirect immunofluorescence assay (IFA) with R. rickettsii antigen, performed on two paired serum samples to demonstrate a significant (four-fold) rise in antibody titers. The first sample should be taken as early in the disease as possible, preferably in the first week of symptoms, and the second sample should be taken 2 to 4 weeks later. In most RMSF cases, the first IgG IFA titer is typically low or negative, and the second typically shows a significant (fourfold) increase in IgG antibody levels. IgM antibodies usually rise at the same time as IgG near the end of the first week of illness and remain elevated for months or even years. Also, IgM antibodies are less specific than IgG antibodies and more likely to result in a false positive. For these reasons, physicians requesting IgM serologic titers should also request a concurrent IgG titer. \n                \nBoth IgM and IgG levels may remain elevated for months or longer after the disease has resolved, or may be detected in persons who were previously exposed to antigenically related organisms. Up to 10% of currently healthy people in some areas may have elevated antibody titers due to past exposure to R. rickettsii or similar organisms. Therefore, if only one sample is tested it can be difficult to interpret, whereas two paired samples taken weeks apart demonstrating a significant (four-fold) rise in antibody titer provide the best evidence for a correct diagnosis of RMSF. For more in-depth information about testing, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nTreatment \n                \nDoxycycline is the first line treatment for adults and children of all ages and should be initiated immediately whenever RMSF is suspected.  \n                \nUse of antibiotics other than doxycycline is associated with a higher risk of fatal outcome. Treatment is most effective at preventing death if doxycycline is started in the first 5 days of symptoms. Therefore, treatment must be based on clinical suspicion alone and should always begin before laboratory results return or symptoms of severe disease, such as petechiae, develop. \n                \nIf the patient is treated within the first 5 days of the disease, fever generally subsides within 24-72 hours. In fact, failure to respond to doxycycline suggests that the patient\u2019s condition might not be RMSF. Severely ill patients may require longer periods before their fever resolves, especially if they have experienced damage to multiple organ systems. Resistance to doxcycline or relapses in symptoms after the completion of the recommended course of treatment have not been documented. \n                \nRecommended Dosage\nDoxycycline is the first line treatment for adults and children of all ages: \n \n - Adults: 100 mg every 12 hours \n - Children under 45 kg (100 lbs): 2.2 mg/kg body weight given twice a day \n \n                \nPatients should be treated for at least 3 days after the fever subsides and until there is evidence of clinical improvement. Standard duration of treatment is 7-14 days. \nTreating Children \n                \nThe use of doxycycline to treat suspected RMSF in children is standard practice recommended by both CDC and the AAP Committee on Infectious Diseases. Use of antibiotics other than doxycycline increases the risk of patient death. Unlike older tetracyclines, the recommended dose and duration of medication needed to treat RMSF has not been shown to cause staining of permanent teeth, even when five courses are given before the age of eight. Healthcare providers should use doxycycline as the first-line treatment for suspected Rocky Mountain spotted fever in patients of all ages. \nOther Treatments \n                \nIn cases of life threatening allergies to doxycycline and in some pregnant patients for whom the clinical course of RMSF appears mild, chloramphenicol may be considered as an alternative antibiotic. Oral forumulations of chloramphenicol are not available in the United States, and use of this drug carries the potential for other adverse risks, such as aplastic anemia and Grey baby syndrome. Furthermore, the risk for fatal outcome is elevated in patients who are treated with chloramphenicol compared to those treated with doxycycline. Other antibiotics, including broad spectrum antibiotics are not effective against R. rickettsii, and the use of sulfa drugs may worsen infection. \nProphylaxis (Preventive Treatment) \n                \nAntibiotic treatment following a tick bite is not recommended as a means to prevent RMSF. There is no evidence this practice is effective, and may simply delay onset of disease. Instead, persons who experience a tick bite should be alert for symptoms suggestive of tickborne illness and consult a physician if fever, rash, or other symptoms of concern develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm",
+        "relevance": 0.3145
+      },
+      {
+        "id": "ev-medquad_cdc_0000008_0000008-2",
+        "source": "MedQuAD [CDC] (Alkhurma Hemorrhagic Fever (AHF))",
+        "text": "Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery. Evidence suggests that a milder form may exist, where hospitalization is not required. \n                \nThrombocytopenia, leukopenia, and elevated liver enzymes are nearly always observed in patients who have been hospitalized.",
+        "relevance": 0.314
+      }
+    ]
+  },
+  {
+    "id": "run-2f5cb4",
+    "timestamp": "2026-08-19T10:57:11.400680Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 49,
+        "outputSummary": "Retrieved 10 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 608,
+        "outputSummary": "Generated outputs via [mock] in 608ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 4714,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 5426,
+        "outputSummary": "Experiment run-2f5cb4 finalized in 5426ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "similarityScore": 0.6575,
+            "sourceText": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.6575,
+            "matchedEvidence": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+            "matchedEvidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "entailmentScore": 0.6575,
+            "contradictionScore": 0.2917,
+            "neutralScore": 0.0508,
+            "confidence": 0.6575
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "CONTRADICTION",
+            "evidenceId": "combined_context",
+            "similarityScore": 0.9991,
+            "sourceText": "develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9991,
+            "matchedEvidence": "Combined Evidence Context",
+            "matchedEvidenceId": "combined_context",
+            "entailmentScore": 0.0,
+            "contradictionScore": 0.9991,
+            "neutralScore": 0.0009,
+            "confidence": 0.9991
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 50.0,
+          "faithfulness": 0.5,
+          "confidence": 0.8283,
+          "latency": 300,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 1
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "similarityScore": 0.8199,
+            "sourceText": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8199,
+            "matchedEvidence": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+            "matchedEvidenceId": "ev-medquad_ninds_0000126_0000126-2",
+            "entailmentScore": 0.8199,
+            "contradictionScore": 0.1419,
+            "neutralScore": 0.0381,
+            "confidence": 0.8199
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "CONTRADICTION",
+            "evidenceId": "combined_context",
+            "similarityScore": 0.9991,
+            "sourceText": "develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9991,
+            "matchedEvidence": "Combined Evidence Context",
+            "matchedEvidenceId": "combined_context",
+            "entailmentScore": 0.0,
+            "contradictionScore": 0.9991,
+            "neutralScore": 0.0009,
+            "confidence": 0.9991
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 50.0,
+          "faithfulness": 0.5,
+          "confidence": 0.9095,
+          "latency": 308,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 1
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-medquad_niddk_0000035_0000035-8",
+        "source": "MedQuAD [NIDDK] (Diagnosis of Diabetes and Prediabetes)",
+        "text": "A major research study, the Diabetes Prevention Program (DPP), proved that people with prediabetes were able to sharply reduce their risk of developing diabetes during the study by losing 5 to 7 percent of their body weight through dietary changes and increased physical activity.\n                \nStudy participants followed a low-fat, low-calorie diet and engaged in regular physical activity, such as walking briskly five times a week for 30 minutes. These strategies worked well for both men and women in all racial and ethnic groups, but were especially effective for participants age 60 and older. A follow-up study, the Diabetes Prevention Program Outcomes Study (DPPOS), showed losing weight and being physically active provide lasting results. Ten years after the DPP, modest weight loss delayed onset of type 2 diabetes by an average of 4 years.\n                \nThe diabetes medication metformin also lowers the risk of type 2 diabetes in people with prediabetes, especially those who are younger and heavier and women who have had gestational diabetes. The DPPOS showed that metformin delayed type 2 diabetes by 2 years. People at high risk should ask their health care provider if they should take metformin to prevent type 2 diabetes. Metformin is a medication that makes insulin work better and can reduce the risk of type 2 diabetes.\n                \nMore information about insulin resistance, the DPP, or how to lower risk for type 2 diabetes is provided in the NIDDK health topics:\n                \n- Am I at Risk for Type 2 Diabetes?  - Diabetes Prevention Program (DPP)  - Insulin Resistance and Prediabetes\n                \nAdditional information about the DPP, funded under NIH clinical trial number NCT00004992, and the DPPOS, funded under NIH clinical trial number NCT00038727, can be found at www.bsc.gwu.edu/dpp.\n                \nAs part of its Small Steps, Big Rewards campaign, the National Diabetes Education Program (NDEP) offers several booklets about preventing type 2 diabetes, including information about setting goals, tracking progress, implementing a walking program, and finding additional resources. These materials are available at www.ndep.nih.gov or by calling the NDEP at 1888693NDEP (18886936337).",
+        "relevance": 0.3906
+      },
+      {
+        "id": "ev-medquad_ninds_0000126_0000126-2",
+        "source": "MedQuAD [NINDS] (Familial Periodic Paralyses)",
+        "text": "Treatment of the periodic paralyses focuses on preventing further attacks and relieving acute symptoms. Avoiding carbohydrate-rich meals and strenuous exercise, and taking acetazolamide daily may prevent hypokalemic attacks. Attacks can be managed by drinking a potassium chloride oral solution. Eating carbohydrate-rich, low-potassium foods, and avoiding strenuous exercise and fasting, can help prevent hyperkalemic attacks. Dichorphenamide may prevent attacks.",
+        "relevance": 0.3547
+      },
+      {
+        "id": "ev-medquad_nhlbi_0000053_0000053-4",
+        "source": "MedQuAD [NHLBI] (Disseminated Intravascular Coagulation)",
+        "text": "Disseminated intravascular coagulation (DIC) is the result of an underlying disease or condition. People who have one or more of the following conditions are most likely to develop DIC:\n                \nSepsis (an infection in the bloodstream)\n                \nSurgery and trauma\n                \nCancer\n                \nSerious complications of pregnancy and childbirth\n                \nPeople who are bitten by poisonous snakes (such as rattlesnakes and other vipers), or those who have frostbite or burns, also are at risk for DIC.",
+        "relevance": 0.3423
+      },
+      {
+        "id": "ev-medquad_cdc_0000087_0000087-2",
+        "source": "MedQuAD [CDC] (Crimean-Congo Hemorrhagic Fever (CCHF))",
+        "text": "The onset of CCHF is sudden, with initial signs and symptoms including headache, high fever, back pain, joint pain, stomach pain, and vomiting. Red eyes, a flushed face, a red throat, and petechiae (red spots) on the palate are common. Symptoms may also include jaundice, and in severe cases, changes in mood and sensory perception. \n                \nAs the illness progresses, large areas of severe bruising, severe nosebleeds, and uncontrolled bleeding at injection sites can be seen, beginning on about the fourth day of illness and lasting for about two weeks. In documented outbreaks of CCHF, fatality rates in hospitalized patients have ranged from 9% to as high as 50%. \n                \nThe long-term effects of CCHF infection have not been studied well enough in survivors to determine whether or not specific complications exist. However, recovery is slow.",
+        "relevance": 0.3412
+      },
+      {
+        "id": "ev-medquad_gard_0003646_0003646-2",
+        "source": "MedQuAD [GARD] (Livedoid vasculopathy)",
+        "text": "How might livedoid vasculopathy be treated? Treatment of livedoid vasculopathy aims to reduce pain, ulceration and scarring. General treatment measures may involve protecting the skin from injury and irritants, removing dead tissue from the ulcers, treating infection with antibiotics, elevating legs, compression therapy, and avoiding smoking and hormonal contraceptives. Treatments will also be given to address any co-occurring conditions such as lupus or thrombophilia. Drugs that aim to improve blood flow or prevent blood clotting may also be considered. Examples of these treatments, include: Antiplatelet agents (e.g. aspirin, dipyridamole) Fibrinolytic agents (e.g. danazol, tissue plasminogen activator) Anticoagulant agents (e.g. subcutaneous heparin injections, oral warfarin) Pentoxifylline Low-dose danazol (200 mg/day orally) Hyperbaric oxygen Pulsed intravenous immunoglobulin Iloprost Ketanserin Psoralen plus ultraviolet A (PUVA) therapy Niacin (nicotinic acid) Sulfapyridine Guanethidine Currently there are no established guidelines for treatment. Decisions for treatment are made based on the clinicians clinical experience and specific patient characteristics. We strongly recommend that you discuss this information and your treatment options further with a trusted healthcare professional.",
+        "relevance": 0.3397
+      },
+      {
+        "id": "ev-medquad_cdc_0000092_0000092-5",
+        "source": "MedQuAD [CDC] (Chapare Hemorrhagic Fever (CHHF))",
+        "text": "Supportive therapy is important in CHHF. This includes: \n    \n    - maintenance of hydration \n    - management of shock \n    - sedation \n    - pain relief \n    - usual precautions for patients with bleeding disorders \n    - transfusions (when necessary) \n    \n   \nUse of convalescent plasma therapy for treatment of AHF reduces mortality significantly and anecdotal evidence shows that the antiviral drug ribavirin may also hold promise for treating AHF. Ribavirin has also been considered for preventing development of disease in people exposed to other arenaviruses. \n   Recovery \n   \nThe precise mortality of CHHF is unknown and the only described case was fatal. \n   \nPatients who have suffered from other arenaviruses may continue to excrete virus in urine or semen for weeks after recovery. For this reason, these fluids should be monitored for infectivity, since convalescent patients have the potential to infect others (particularly sexual partners) via these fluids.",
+        "relevance": 0.3315
+      },
+      {
+        "id": "ev-medquad_cdc_0000266_0000266-5",
+        "source": "MedQuAD [CDC] (Lujo Hemorrhagic Fever (LUHF))",
+        "text": "Supportive therapy is important in Lujo hemorrhagic fever. This includes: \n    \n    - maintenance of hydration \n    - management of shock \n    - sedation \n    - pain relief \n    - usual precautions for patients with bleeding disorders \n    - transfusions (when necessary) \n    \n   \nTreatment of arenavirus hemorrhagic fevers with convalescent plasma therapy reduces mortality significantly and anectodal evidence from the only surviving Lujo patient shows that the antiviral drug ribavirin may hold promise in the treatment of LUHF. Ribavirin has been considered for preventing development of disease in people exposed to other arenaviruses. \n   Recovery \n   \nThe precise mortality of LUHF is unknown, but 4 of 5 described cases were fatal. \n   \nPatients who have suffered from other arenaviruses may excrete virus in urine or semen for weeks after recovery. For this reason, these fluids should be monitored for infectivity, since convalescent patients have the potential to infect others (particularly sexual partners) via these fluids.",
+        "relevance": 0.3176
+      },
+      {
+        "id": "ev-medquad_ninds_0000211_0000211-3",
+        "source": "MedQuAD [NINDS] (Narcolepsy)",
+        "text": "None of the currently available medications enables people with narcolepsy to consistently maintain a fully normal state of alertness. But EDS and cataplexy, the most disabling symptoms of the disorder, can be controlled in most patients with drug treatment. Often the treatment regimen is modified as symptoms change. Whatever the age of onset, patients find that the symptoms tend to get worse over the two to three decades after the first symptoms appear. Many older patients find that some daytime symptoms decrease in severity after age 60.",
+        "relevance": 0.3173
+      },
+      {
+        "id": "ev-medquad_cdc_0000354_0000354-1",
+        "source": "MedQuAD [CDC] (Rocky Mountain Spotted Fever (RMSF))",
+        "text": "The first symptoms of Rocky Mountain spotted fever (RMSF) typically begin 2-14 days after the bite of an infected tick. A tick bite is usually painless and about half of the people who develop RMSF do not remember being bitten. The disease frequently begins as a sudden onset of fever and headache and most people visit a healthcare provider during the first few days of symptoms. Because early symptoms may be non-specific, several visits may occur before the diagnosis of RMSF is made and correct treatment begins. The following is a list of symptoms commonly seen with this disease, however, it is important to note that few people with the disease will develop all symptoms, and the number and combination of symptoms varies greatly from person to person. \n \n - Fever  \n - Rash (occurs 2-5 days after fever, may be absent in some cases; see below) \n - Headache  \n - Nausea  \n - Vomiting  \n - Abdominal pain (may mimic appendicitis or other causes of acute abdominal pain)  \n - Muscle pain  \n - Lack of appetite  \n - Conjunctival injection (red eyes)  \n \n                \nRMSF is a serious illness that can be fatal in the first eight days of symptoms if not treated correctly, even in previously healthy people. The progression of the disease varies greatly. Patients who are treated early may recover quickly on outpatient medication, while those who experience a more severe course may require intravenous antibiotics, prolonged hospitalization or intensive care. \n                \n \nRash \n                \nWhile most people with RMSF (90%) have some type of rash during the course of illness, some people do not develop the rash until late in the disease process, after treatment should have already begun.  Approximately 10% of RMSF patients never develop a rash. It is important for physicians to consider RMSF if other signs and symptoms support a diagnosis, even if a rash is not present. \n                \nA classic case of RMSF involves a rash that first appears 2-5 days after the onset of fever as small, flat, pink, non-itchy spots (macules) on the wrists, forearms, and ankles and spreads to include the trunk and sometimes the palms and soles.  Often the rash varies from this description and people who fail to develop a rash, or develop an atypical rash, are at increased risk of being misdiagnosed. \n                \nThe red to purple, spotted (petechial) rash of RMSF is usually not seen until the sixth day or later after onset of symptoms and occurs in 35-60% of patients with the infection. This is a sign of progression to severe disease, and every attempt should be made to begin treatment before petechiae develop. \n                \nFigure 1a and 1b: Examples of an early-stage rash in an RMSF patient. \n \n  \n   \n     \n    \n   \n  \n  \n   \n     \n    \n   \n  \n \n \n   \n  \n \n                \n  \n \n                \n \nLong-term Health Problems \n                \nPatients who had a particularly severe infection requiring prolonged hospitalization may have long-term health problems caused by this disease. Rickettsia rickettsii infects the endothelial cells that line the blood vessels. The damage that occurs in the blood vessels results in a disease process called a \"vasculitis\", and bleeding or clotting in the brain or other vital organs may occur. Loss of fluid from damaged vessels can result in loss of circulation to the extremities and damaged fingers, toes or even limbs may ultimately need to be amputated. Patients who suffer this kind of severe vasculitis in the first two weeks of illness may also be left with permanent long-term health problems such as profound neurological deficits, or damage to internal organs. Those who do not have this kind of vascular damage in the initial stages of the disease typically recover fully within several days to months. \n                \n \nInfection in Children \n                \nChildren with RMSF infection may experience nausea, vomiting, and loss of appetite. Children are less likely to report a headache, but more likely to develop an early rash than adults. Other frequently observed signs and symptoms in children with RMSF are abdominal pain, altered mental status, and conjunctival injection. Occasionally, symptoms like cough, sore throat, and diarrhea may be seen, and can lead to misdiagnosis. \n                \nFor more in-depth information about signs and symptoms of RMSF, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nPhysician Diagnosis \n                \nThere are several aspects of RMSF that make it challenging for healthcare providers to diagnose and treat. The symptoms of RMSF vary from patient to patient and can easily resemble other, more common diseases. Treatment for this disease is most effective at preventing death if started in the first five days of symptoms. Diagnostic tests for this disease, especially tests based on the detection of antibodies, will frequently appear negative in the first 7-10 days of illness. Due to the complexities of this disease and the limitations of currently available diagnostic tests, there is no test available at this time that can provide a conclusive result in time to make important decisions about treatment. \n                \nFor this reason, healthcare providers must use their judgment to treat patients based on clinical suspicion alone. Healthcare providers may find important information in the patient\u2019s history and physical examination that may aid clinical suspicion. Information such as recent tick bites, exposure to high grass and tick-infested areas, contact with dogs, similar illnesses in family members or pets, or history of recent travel to areas of high incidence can be helpful in making the diagnosis. Also, information about the presence of symptoms such as fever and rash may be helpful. The healthcare provider may also look at routine blood tests, such as a complete blood cell count or a chemistry panel. Clues such as a low platelet count (thrombocytopenia), low sodium levels (hyponatremia), or elevated liver enzyme levels are often helpful predictors of RMSF but may not be present in all patients. After a suspect diagnosis is made on clinical suspicion and treatment has begun, specialized laboratory testing should be used to confirm the diagnosis of RMSF. \n  \n  \n   \n  \n \n                \n \nLaboratory Confirmation \n                \nR. rickettsii infects the endothelial cells that line blood vessels, and does not circulate in large numbers in the blood unless the patient has progressed to a very severe phase of infection. For this reason, blood specimens (whole blood, serum) are not always useful for detection of the organism through polymerase chain reaction (PCR) or culture. If the patient has a rash, PCR or immunohistochemical (IHC) staining can be performed on a skin biopsy taken from the rash site. This test can often deliver a rapid result. These tests have good sensitivity (70%) when applied to tissue specimens collected during the acute phase of illness and before antibiotic treatment has been started, but a negative result should not be used to guide treatment decisions. PCR, culture, and IHC can also be applied to autopsy specimens (liver, spleen, kidney, etc) collected after a patient dies. Culture of R. rickettsii is only available at specialized laboratories; routine hospital blood cultures cannot detect R. rickettsii. \n                \nDuring RMSF infection, a patient\u2019s immune system develops antibodies to R. rickettsii, with detectable antibody titers usually observed by 7-10 days after illness onset. It is important to note that antibodies are not detectable in the first week of illness in 85% of patients, and a negative test during this time does not rule out RMSF as a cause of illness. \n                \nThe gold standard serologic test for diagnosis of RMSF is the indirect immunofluorescence assay (IFA) with R. rickettsii antigen, performed on two paired serum samples to demonstrate a significant (four-fold) rise in antibody titers. The first sample should be taken as early in the disease as possible, preferably in the first week of symptoms, and the second sample should be taken 2 to 4 weeks later. In most RMSF cases, the first IgG IFA titer is typically low or negative, and the second typically shows a significant (fourfold) increase in IgG antibody levels. IgM antibodies usually rise at the same time as IgG near the end of the first week of illness and remain elevated for months or even years. Also, IgM antibodies are less specific than IgG antibodies and more likely to result in a false positive. For these reasons, physicians requesting IgM serologic titers should also request a concurrent IgG titer. \n                \nBoth IgM and IgG levels may remain elevated for months or longer after the disease has resolved, or may be detected in persons who were previously exposed to antigenically related organisms. Up to 10% of currently healthy people in some areas may have elevated antibody titers due to past exposure to R. rickettsii or similar organisms. Therefore, if only one sample is tested it can be difficult to interpret, whereas two paired samples taken weeks apart demonstrating a significant (four-fold) rise in antibody titer provide the best evidence for a correct diagnosis of RMSF. For more in-depth information about testing, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nTreatment \n                \nDoxycycline is the first line treatment for adults and children of all ages and should be initiated immediately whenever RMSF is suspected.  \n                \nUse of antibiotics other than doxycycline is associated with a higher risk of fatal outcome. Treatment is most effective at preventing death if doxycycline is started in the first 5 days of symptoms. Therefore, treatment must be based on clinical suspicion alone and should always begin before laboratory results return or symptoms of severe disease, such as petechiae, develop. \n                \nIf the patient is treated within the first 5 days of the disease, fever generally subsides within 24-72 hours. In fact, failure to respond to doxycycline suggests that the patient\u2019s condition might not be RMSF. Severely ill patients may require longer periods before their fever resolves, especially if they have experienced damage to multiple organ systems. Resistance to doxcycline or relapses in symptoms after the completion of the recommended course of treatment have not been documented. \n                \nRecommended Dosage\nDoxycycline is the first line treatment for adults and children of all ages: \n \n - Adults: 100 mg every 12 hours \n - Children under 45 kg (100 lbs): 2.2 mg/kg body weight given twice a day \n \n                \nPatients should be treated for at least 3 days after the fever subsides and until there is evidence of clinical improvement. Standard duration of treatment is 7-14 days. \nTreating Children \n                \nThe use of doxycycline to treat suspected RMSF in children is standard practice recommended by both CDC and the AAP Committee on Infectious Diseases. Use of antibiotics other than doxycycline increases the risk of patient death. Unlike older tetracyclines, the recommended dose and duration of medication needed to treat RMSF has not been shown to cause staining of permanent teeth, even when five courses are given before the age of eight. Healthcare providers should use doxycycline as the first-line treatment for suspected Rocky Mountain spotted fever in patients of all ages. \nOther Treatments \n                \nIn cases of life threatening allergies to doxycycline and in some pregnant patients for whom the clinical course of RMSF appears mild, chloramphenicol may be considered as an alternative antibiotic. Oral forumulations of chloramphenicol are not available in the United States, and use of this drug carries the potential for other adverse risks, such as aplastic anemia and Grey baby syndrome. Furthermore, the risk for fatal outcome is elevated in patients who are treated with chloramphenicol compared to those treated with doxycycline. Other antibiotics, including broad spectrum antibiotics are not effective against R. rickettsii, and the use of sulfa drugs may worsen infection. \nProphylaxis (Preventive Treatment) \n                \nAntibiotic treatment following a tick bite is not recommended as a means to prevent RMSF. There is no evidence this practice is effective, and may simply delay onset of disease. Instead, persons who experience a tick bite should be alert for symptoms suggestive of tickborne illness and consult a physician if fever, rash, or other symptoms of concern develop. \n                \nFor more in-depth information about treatment, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm \n                \n \nOther Considerations \n                \nThe clinical presentation for RMSF can also resemble other tickborne diseases, such as ehrlichiosis and anaplasmosis. Similar to RMSF, these infections respond well to treatment with doxycycline. Healthcare providers should order diagnostic tests for additional agents if the clinical history and geographic association warrant. For more in-depth about other similar tickborne diseases, please visit http://www.cdc.gov/mmwr/preview/mmwrhtml/rr5504a1.htm",
+        "relevance": 0.3145
+      },
+      {
+        "id": "ev-medquad_cdc_0000008_0000008-2",
+        "source": "MedQuAD [CDC] (Alkhurma Hemorrhagic Fever (AHF))",
+        "text": "Based on limited information, after an incubation period that could be as short as 2-4 days, the disease presents initially with non-specific flu-like symptoms, including fever, anorexia (loss of appetite), general malaise, diarrhea, and vomiting; a second phase has appeared in some patients, and includes neurologic and hemorrhagic symptoms in severe form. Multi-organ failure precedes fatal outcomes. No repeated or chronic symptoms have been reported following recovery. Evidence suggests that a milder form may exist, where hospitalization is not required. \n                \nThrombocytopenia, leukopenia, and elevated liver enzymes are nearly always observed in patients who have been hospitalized.",
+        "relevance": 0.314
+      }
+    ]
+  },
+  {
+    "id": "run-f05684",
+    "timestamp": "2026-08-14T11:49:30.247288Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 17,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 613,
+        "outputSummary": "Generated outputs via [mock] in 613ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1291,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1973,
+        "outputSummary": "Experiment run-f05684 finalized in 1973ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 302,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 308,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-9a6bc7",
+    "timestamp": "2026-08-14T11:37:34.970821Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 10,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 617,
+        "outputSummary": "Generated outputs via [mock] in 617ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1192,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1882,
+        "outputSummary": "Experiment run-9a6bc7 finalized in 1882ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 306,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 311,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-40b316",
+    "timestamp": "2026-08-14T11:34:07.113011Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 17,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 624,
+        "outputSummary": "Generated outputs via [mock] in 624ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1512,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 2210,
+        "outputSummary": "Experiment run-40b316 finalized in 2210ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 314,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 308,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-07eb11",
+    "timestamp": "2026-08-14T11:32:55.145916Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 12,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 610,
+        "outputSummary": "Generated outputs via [mock] in 610ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 2,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 2043,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 2726,
+        "outputSummary": "Experiment run-07eb11 finalized in 2726ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 301,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 307,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-5deeae",
+    "timestamp": "2026-08-14T07:13:37.288753Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 284,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 615,
+        "outputSummary": "Generated outputs via [mock] in 615ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 8005,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 8961,
+        "outputSummary": "Experiment run-5deeae finalized in 8961ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 305,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 307,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-df470c",
+    "timestamp": "2026-08-12T12:49:00.307023Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 21,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 612,
+        "outputSummary": "Generated outputs via [mock] in 612ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1935,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 2621,
+        "outputSummary": "Experiment run-df470c finalized in 2621ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 302,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 307,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-fe97cc",
+    "timestamp": "2026-08-12T12:16:36.385680Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 14,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 616,
+        "outputSummary": "Generated outputs via [mock] in 616ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1352,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 2042,
+        "outputSummary": "Experiment run-fe97cc finalized in 2042ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 301,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 313,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-7b6f0b",
+    "timestamp": "2026-08-12T11:52:13.534818Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 13,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 626,
+        "outputSummary": "Generated outputs via [mock] in 626ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 2842,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 3536,
+        "outputSummary": "Experiment run-7b6f0b finalized in 3536ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 313,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 312,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-f590d6",
+    "timestamp": "2026-08-10T11:31:16.213023Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 15,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 609,
+        "outputSummary": "Generated outputs via [mock] in 609ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1108,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1786,
+        "outputSummary": "Experiment run-f590d6 finalized in 1786ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 300,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 308,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-5877e6",
+    "timestamp": "2026-08-08T11:16:44.479169Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 231,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 628,
+        "outputSummary": "Generated outputs via [mock] in 628ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 4,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 20233,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 21155,
+        "outputSummary": "Experiment run-5877e6 finalized in 21155ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 312,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 313,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-f36963",
+    "timestamp": "2026-08-08T11:08:53.267532Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 19,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 620,
+        "outputSummary": "Generated outputs via [mock] in 620ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 1,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1283,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1979,
+        "outputSummary": "Experiment run-f36963 finalized in 1979ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 311,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 307,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-a0a863",
+    "timestamp": "2026-08-08T11:05:19.078923Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 20,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 612,
+        "outputSummary": "Generated outputs via [mock] in 612ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 681,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1369,
+        "outputSummary": "Experiment run-a0a863 finalized in 1369ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 304,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 306,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-d2ef88",
+    "timestamp": "2026-08-08T11:04:37.684128Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": 15,
+        "outputSummary": "Retrieved 3 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 617,
+        "outputSummary": "Generated outputs via [mock] in 617ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 1228,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 1919,
+        "outputSummary": "Experiment run-d2ef88 finalized in 1919ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.8779,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.8779,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.8779,
+            "contradictionScore": 0.0923,
+            "neutralScore": 0.0298,
+            "confidence": 0.8779
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9376,
+          "latency": 316,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-1",
+            "similarityScore": 0.9569,
+            "sourceText": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9569,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-1",
+            "entailmentScore": 0.9569,
+            "contradictionScore": 0.0241,
+            "neutralScore": 0.019,
+            "confidence": 0.9569
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "SUPPORTED",
+            "evidenceId": "ev-metformin-3",
+            "similarityScore": 0.9974,
+            "sourceText": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+            "semanticScore": null,
+            "lexicalScore": null,
+            "combinedScore": 0.9974,
+            "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+            "matchedEvidenceId": "ev-metformin-3",
+            "entailmentScore": 0.9974,
+            "contradictionScore": 0.0001,
+            "neutralScore": 0.0026,
+            "confidence": 0.9974
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 0.0,
+          "faithfulness": 1.0,
+          "confidence": 0.9771,
+          "latency": 300,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 1.0,
+          "unsupportedClaims": 0
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-metformin-4",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+        "relevance": 0.6639
+      },
+      {
+        "id": "ev-metformin-3",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+        "relevance": 0.5825
+      },
+      {
+        "id": "ev-metformin-1",
+        "source": "Metformin Knowledge Base (metformin.txt)",
+        "text": "Metformin is a first-line oral antihyperglycemic medication prescribed for type 2 diabetes mellitus to manage blood glucose levels.",
+        "relevance": 0.5691
+      }
+    ]
+  },
+  {
+    "id": "run-418320",
+    "timestamp": "2026-08-07T18:11:54.218903Z",
+    "config": {
+      "domainId": "healthcare",
+      "modelIds": [
+        "phi-3-mini",
+        "qwen-2.5-3b"
+      ],
+      "ragEnabled": true,
+      "promptStrategy": "zero-shot",
+      "question": "What are the contraindications of Metformin?",
+      "providerOverride": "mock"
+    },
+    "pipelineStages": [
+      {
+        "stage": "question",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Parsed query across 2 target models."
+      },
+      {
+        "stage": "retrieval",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Retrieved 2 evidence snippets."
+      },
+      {
+        "stage": "generation",
+        "status": "completed",
+        "durationMs": 605,
+        "outputSummary": "Generated outputs via [mock] in 605ms."
+      },
+      {
+        "stage": "extraction",
+        "status": "completed",
+        "durationMs": 0,
+        "outputSummary": "Extracted 4 atomic claims across 2 models."
+      },
+      {
+        "stage": "verification",
+        "status": "completed",
+        "durationMs": 176106,
+        "outputSummary": "Verified 4 claims against context evidence."
+      },
+      {
+        "stage": "scoring",
+        "status": "completed",
+        "durationMs": null,
+        "outputSummary": "Computed RAG Triad scores & Faithfulness rates."
+      },
+      {
+        "stage": "final",
+        "status": "completed",
+        "durationMs": 176878,
+        "outputSummary": "Experiment run-418320 finalized in 176878ms."
+      }
+    ],
+    "results": [
+      {
+        "modelId": "phi-3-mini",
+        "responseText": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for phi-3-mini: Iodinated contrast media can affect renal function.",
+            "status": "UNSUPPORTED",
+            "evidenceId": "ev-dyn-1",
+            "similarityScore": 0.511,
+            "sourceText": "Metformin administration alongside iodinated contrast media carries risk of acute renal impairment and lactic acidosis. Discontinue metformin at or prior to imaging and withhold for 48 hours.",
+            "semanticScore": 0.4892,
+            "lexicalScore": 0.562,
+            "combinedScore": 0.511,
+            "matchedEvidence": "Clinical Guidelines Database (2025)",
+            "matchedEvidenceId": null,
+            "entailmentScore": null,
+            "contradictionScore": null,
+            "neutralScore": null,
+            "confidence": null
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "UNSUPPORTED",
+            "evidenceId": "ev-dyn-1",
+            "similarityScore": 0.5528,
+            "sourceText": "Metformin administration alongside iodinated contrast media carries risk of acute renal impairment and lactic acidosis. Discontinue metformin at or prior to imaging and withhold for 48 hours.",
+            "semanticScore": 0.591,
+            "lexicalScore": 0.4638,
+            "combinedScore": 0.5528,
+            "matchedEvidence": "Clinical Guidelines Database (2025)",
+            "matchedEvidenceId": null,
+            "entailmentScore": null,
+            "contradictionScore": null,
+            "neutralScore": null,
+            "confidence": null
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 100.0,
+          "faithfulness": 0.0,
+          "confidence": 0.5319,
+          "latency": 301,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 0.0,
+          "unsupportedClaims": 2
+        }
+      },
+      {
+        "modelId": "qwen-2.5-3b",
+        "responseText": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function. Metformin should be held for 48 hours post-procedure.",
+        "claims": [
+          {
+            "id": 1,
+            "text": "Simulated execution for qwen-2.5-3b: Iodinated contrast media can affect renal function.",
+            "status": "UNSUPPORTED",
+            "evidenceId": "ev-dyn-1",
+            "similarityScore": 0.5158,
+            "sourceText": "Metformin administration alongside iodinated contrast media carries risk of acute renal impairment and lactic acidosis. Discontinue metformin at or prior to imaging and withhold for 48 hours.",
+            "semanticScore": 0.4979,
+            "lexicalScore": 0.5574,
+            "combinedScore": 0.5158,
+            "matchedEvidence": "Clinical Guidelines Database (2025)",
+            "matchedEvidenceId": null,
+            "entailmentScore": null,
+            "contradictionScore": null,
+            "neutralScore": null,
+            "confidence": null
+          },
+          {
+            "id": 2,
+            "text": "Metformin should be held for 48 hours post-procedure.",
+            "status": "UNSUPPORTED",
+            "evidenceId": "ev-dyn-1",
+            "similarityScore": 0.5528,
+            "sourceText": "Metformin administration alongside iodinated contrast media carries risk of acute renal impairment and lactic acidosis. Discontinue metformin at or prior to imaging and withhold for 48 hours.",
+            "semanticScore": 0.591,
+            "lexicalScore": 0.4638,
+            "combinedScore": 0.5528,
+            "matchedEvidence": "Clinical Guidelines Database (2025)",
+            "matchedEvidenceId": null,
+            "entailmentScore": null,
+            "contradictionScore": null,
+            "neutralScore": null,
+            "confidence": null
+          }
+        ],
+        "metrics": {
+          "hallucinationScore": 100.0,
+          "faithfulness": 0.0,
+          "confidence": 0.5343,
+          "latency": 302,
+          "promptTokens": 45,
+          "completionTokens": 32,
+          "totalTokens": 77,
+          "contextPrecision": 0.9,
+          "contextRecall": 0.88,
+          "citationAccuracy": 0.0,
+          "unsupportedClaims": 2
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-dyn-1",
+        "source": "Clinical Guidelines Database (2025)",
+        "text": "Metformin administration alongside iodinated contrast media carries risk of acute renal impairment and lactic acidosis. Discontinue metformin at or prior to imaging and withhold for 48 hours.",
+        "relevance": 0.95
+      },
+      {
+        "id": "ev-dyn-2",
+        "source": "Renal Safety Consensus Guidelines",
+        "text": "For patients with eGFR 30-60 mL/min/1.73m\u00b2, withhold metformin for 48h after contrast. Contraindicated if eGFR < 30.",
+        "relevance": 0.88
+      }
+    ]
+  }
+]

@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep .env.example, exclude real/local env files)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,32 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python & virtual environments
+backend/venv/
+backend/venv312/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Ollama & ML caches
+*.gguf
+.ollama/
+
+# Temporary Kaggle/Colab staging & local raw/backup artifacts
+colab_migration/
+backend/data/medquad/raw/
+backend/data/medquad/processed/
+backend/data/medquad/backup_readonly/
+
+# Large (>100 MB) checkpoint artifact — distributed via GitHub Releases
+backend/data/medquad/benchmark/full_800_checkpoint.json

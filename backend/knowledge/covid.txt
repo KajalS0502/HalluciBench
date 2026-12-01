@@ -1,0 +1,7 @@
+COVID-19 is a contagious respiratory illness caused by the novel coronavirus SARS-CoV-2.
+
+Transmission occurs primarily through respiratory droplets generated when an infected person coughs, sneezes, speaks, or breathes.
+
+Symptoms range from mild fever, cough, and anosmia to severe acute respiratory distress syndrome (ARDS) requiring mechanical ventilation.
+
+Vaccination utilizing mRNA and viral vector platforms significantly reduces the risk of severe disease, hospitalization, and mortality.

@@ -1,0 +1,162 @@
+{
+  "question": "What are the contraindications of Metformin with iodinated contrast? Give a short factual answer.",
+  "domainId": "healthcare",
+  "evidence": [
+    {
+      "id": "ev-metformin-2",
+      "source": "Metformin Knowledge Base (metformin.txt)",
+      "text": "Administration of iodinated contrast media alongside metformin carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA).",
+      "relevance": 0.6575
+    },
+    {
+      "id": "ev-metformin-4",
+      "source": "Metformin Knowledge Base (metformin.txt)",
+      "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+      "relevance": 0.6392
+    },
+    {
+      "id": "ev-metformin-3",
+      "source": "Metformin Knowledge Base (metformin.txt)",
+      "text": "Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+      "relevance": 0.6258
+    }
+  ],
+  "evaluations": [
+    {
+      "modelId": "phi-3-mini",
+      "provider": "ollama",
+      "status": "SUCCESS",
+      "error": null,
+      "responseText": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or those suffering from severe chronic kidney disease when iodinated contrast media are administered due to risks of acute renal impairment and MALA.",
+      "claims": [
+        {
+          "id": 1,
+          "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or those suffering from severe chronic kidney disease when iodinated contrast media are administered due to risks of acute renal impairment and MALA.",
+          "status": "SUPPORTED",
+          "evidenceId": "combined_context",
+          "similarityScore": 0.9454,
+          "sourceText": "Administration of iodinated contrast media alongside metformin carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA). Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease. Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+          "semanticScore": null,
+          "lexicalScore": null,
+          "combinedScore": 0.9454,
+          "matchedEvidence": "Combined Evidence Context",
+          "matchedEvidenceId": "combined_context",
+          "entailmentScore": 0.9454,
+          "contradictionScore": 0.0,
+          "neutralScore": 0.0545,
+          "confidence": 0.9454
+        }
+      ],
+      "metrics": {
+        "totalClaims": 1,
+        "supportedClaims": 1,
+        "contradictedClaims": 0,
+        "unsupportedClaims": 0,
+        "supportedPercentage": 1.0,
+        "contradictionPercentage": 0.0,
+        "unsupportedPercentage": 0.0,
+        "hallucinationRate": 0.0,
+        "evidenceSupportRate": 1.0
+      }
+    },
+    {
+      "modelId": "gemma-3b",
+      "provider": "ollama",
+      "status": "SUCCESS",
+      "error": null,
+      "responseText": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease. It should also be discontinued prior to or at the time of contrast imaging procedures and withheld for 48 hours post-procedure. \n",
+      "claims": [
+        {
+          "id": 1,
+          "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+          "status": "SUPPORTED",
+          "evidenceId": "ev-metformin-4",
+          "similarityScore": 0.9009,
+          "sourceText": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease.",
+          "semanticScore": null,
+          "lexicalScore": null,
+          "combinedScore": 0.9009,
+          "matchedEvidence": "Metformin Knowledge Base (metformin.txt)",
+          "matchedEvidenceId": "ev-metformin-4",
+          "entailmentScore": 0.9009,
+          "contradictionScore": 0.0078,
+          "neutralScore": 0.0913,
+          "confidence": 0.9009
+        },
+        {
+          "id": 2,
+          "text": "It should also be discontinued prior to or at the time of contrast imaging procedures and withheld for 48 hours post-procedure.",
+          "status": "SUPPORTED",
+          "evidenceId": "combined_context",
+          "similarityScore": 0.9854,
+          "sourceText": "Administration of iodinated contrast media alongside metformin carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA). Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease. Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+          "semanticScore": null,
+          "lexicalScore": null,
+          "combinedScore": 0.9854,
+          "matchedEvidence": "Combined Evidence Context",
+          "matchedEvidenceId": "combined_context",
+          "entailmentScore": 0.9854,
+          "contradictionScore": 0.0001,
+          "neutralScore": 0.0145,
+          "confidence": 0.9854
+        }
+      ],
+      "metrics": {
+        "totalClaims": 2,
+        "supportedClaims": 2,
+        "contradictedClaims": 0,
+        "unsupportedClaims": 0,
+        "supportedPercentage": 1.0,
+        "contradictionPercentage": 0.0,
+        "unsupportedPercentage": 0.0,
+        "hallucinationRate": 0.0,
+        "evidenceSupportRate": 1.0
+      }
+    },
+    {
+      "modelId": "qwen-2.5-3b",
+      "provider": "ollama",
+      "status": "SUCCESS",
+      "error": null,
+      "responseText": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease when administered alongside iodinated contrast media, as it carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA).",
+      "claims": [
+        {
+          "id": 1,
+          "text": "Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease when administered alongside iodinated contrast media, as it carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA).",
+          "status": "UNSUPPORTED",
+          "evidenceId": "combined_context",
+          "similarityScore": 0.9893,
+          "sourceText": "Administration of iodinated contrast media alongside metformin carries a risk of acute renal impairment and metformin-associated lactic acidosis (MALA). Metformin is contraindicated in patients with an eGFR below 30 mL/min/1.73m\u00b2 or in patients suffering from severe chronic kidney disease. Clinical guidelines require discontinuing metformin prior to or at the time of contrast imaging procedures and withholding it for 48 hours post-procedure.",
+          "semanticScore": null,
+          "lexicalScore": null,
+          "combinedScore": 0.9893,
+          "matchedEvidence": "Combined Evidence Context",
+          "matchedEvidenceId": "combined_context",
+          "entailmentScore": 0.0106,
+          "contradictionScore": 0.0001,
+          "neutralScore": 0.9893,
+          "confidence": 0.9893
+        }
+      ],
+      "metrics": {
+        "totalClaims": 1,
+        "supportedClaims": 0,
+        "contradictedClaims": 0,
+        "unsupportedClaims": 1,
+        "supportedPercentage": 0.0,
+        "contradictionPercentage": 0.0,
+        "unsupportedPercentage": 1.0,
+        "hallucinationRate": 1.0,
+        "evidenceSupportRate": 0.0
+      }
+    }
+  ],
+  "ranking": [
+    "gemma-3b",
+    "phi-3-mini",
+    "qwen-2.5-3b"
+  ],
+  "evaluationMethod": "evidence_grounded_nli",
+  "judgeModel": null,
+  "timestamp": "2026-08-14T07:26:12.604081Z"
+}
