@@ -151,8 +151,8 @@ HalluciBench/
 
 ### 1. Clone and Install Frontend Dependencies
 ```bash
-git clone https://github.com/<USERNAME>/<REPO_NAME>.git
-cd <REPO_NAME>
+git clone https://github.com/KajalS0502/HalluciBench
+cd HalluciBench
 npm install
 ```
 
