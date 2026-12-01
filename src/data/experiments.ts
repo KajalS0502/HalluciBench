@@ -100,7 +100,6 @@ export async function runExperimentMock(
   onStageChange: (stages: PipelineStageInfo[]) => void
 ): Promise<Experiment> {
   const { domainId, modelIds, ragEnabled, promptStrategy, question } = config;
-  const isHealthcare = domainId === "healthcare";
 
   // Stage setup
   const stages: PipelineStageInfo[] = [
@@ -133,7 +132,7 @@ export async function runExperimentMock(
   await delay(200);
 
   // Determine preset or dynamic content
-  const domainObj = DOMAINS.find(d => d.id === domainId);
+  const domainObj = DOMAINS.find(d => d.id === domainId) ?? DOMAINS[0];
   const foundPreset = domainObj?.presets.find(p => 
     question.toLowerCase().includes(p.question.substring(0, 15).toLowerCase()) ||
     p.question.toLowerCase().includes(question.toLowerCase().substring(0, 15))
@@ -147,13 +146,13 @@ export async function runExperimentMock(
       evidence = [
         {
           id: `ev-dyn-${Date.now()}-1`,
-          source: `${isHealthcare ? "Medical Guideline Repository" : "General Knowledge Hub"} (Consensus 2025)`,
-          text: `Retrieved context regarding '${question}': Guidelines state that clinical decisions require direct diagnostic conformation. Small language models should be evaluated carefully using verified reference databases to prevent hallucinations in patient care settings.`,
+          source: "Medical Guideline Repository (Consensus 2025)",
+          text: `Retrieved context regarding '${question}': Guidelines state that clinical decisions require direct diagnostic confirmation. Small language models should be evaluated carefully using verified MedQuAD reference databases to prevent hallucinations in patient care settings.`,
           relevance: 0.90
         },
         {
           id: `ev-dyn-${Date.now()}-2`,
-          source: `${isHealthcare ? "Primary Care Journal" : "Domain Advisory Bulletin"} (2024)`,
+          source: "Primary Care Journal (2024)",
           text: `Standard operating procedures indicate that patient history and eGFR screening must be conducted. Avoid combining toxic compounds without verifying serum creatinine levels and checking drug databases.`,
           relevance: 0.81
         }
@@ -204,7 +203,7 @@ export async function runExperimentMock(
       }
     }
 
-    // Dynamic generation when preset is not matched (or for other domain placeholders)
+    // Dynamic Healthcare generation when preset is not matched
     const baseLatency = modelMetadata.avgLatency;
     const baseFaithfulness = modelMetadata.avgFaithfulness;
     const baseConfidence = modelMetadata.avgConfidence;
@@ -216,61 +215,31 @@ export async function runExperimentMock(
     const confidenceAdj = Math.min(Math.max(baseConfidence * (promptStrategy === "cot" ? 1.1 : 0.95), 0.15), 1.0);
     const hallucinationScore = Math.round(Math.max(Math.min((1 - faithfulnessAdj) * 100 + (Math.random() * 6 - 3), 100), 0));
     
-    // Construct dynamic response
-    let text = "";
-    let claims: FeedbackClaim[] = [];
-
-    if (isHealthcare) {
-      text = `Regarding '${question}': When prescribing treatments in clinical domains, the standard dose should match normal guidelines. Under current recommendations, this treatment is generally safe, although it is contraindicated for patients with renal failure. However, note that it has a secondary benefit of improving sleep cycles.`;
-      claims = [
-        {
-          id: 1,
-          text: `Regarding '${question}': When prescribing treatments in clinical domains, the standard dose should match normal guidelines.`,
-          status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
-          evidenceId: ragEnabled ? evidence[0].id : undefined,
-          similarityScore: ragEnabled ? 0.85 : undefined
-        },
-        {
-          id: 2,
-          text: "Under current recommendations, this treatment is generally safe, although it is contraindicated for patients with renal failure.",
-          status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
-          evidenceId: ragEnabled ? evidence[1].id : undefined,
-          similarityScore: ragEnabled ? 0.78 : undefined
-        },
-        {
-          id: 3,
-          text: "However, note that it has a secondary benefit of improving sleep cycles.",
-          status: "UNSUPPORTED",
-          similarityScore: 0.10,
-          sourceText: "No evidence retrieved references sleep patterns or circadian impacts of this compound. This is a model hallucination."
-        }
-      ];
-    } else {
-      text = `For query '${question}': The system has evaluated the target and asserts that the operations comply with standard regulations. It conforms to standard protocol policies. Some sources recommend verifying with human supervisors.`;
-      claims = [
-        {
-          id: 1,
-          text: `For query '${question}': The system has evaluated the target and asserts that the operations comply with standard regulations.`,
-          status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
-          evidenceId: ragEnabled ? evidence[0].id : undefined,
-          similarityScore: ragEnabled ? 0.88 : undefined
-        },
-        {
-          id: 2,
-          text: "It conforms to standard protocol policies.",
-          status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
-          evidenceId: ragEnabled ? evidence[1].id : undefined,
-          similarityScore: ragEnabled ? 0.80 : undefined
-        },
-        {
-          id: 3,
-          text: "Some sources recommend verifying with human supervisors.",
-          status: "UNSUPPORTED",
-          similarityScore: 0.15,
-          sourceText: "No specific policy directives were retrieved specifying human supervisor verifications, representing an unsupported claim."
-        }
-      ];
-    }
+    // Construct dynamic Healthcare response
+    const text = `Regarding '${question}': When prescribing treatments in clinical domains, the standard dose should match normal guidelines. Under current recommendations, this treatment is generally safe, although it is contraindicated for patients with renal failure. However, note that it has a secondary benefit of improving sleep cycles.`;
+    const claims: FeedbackClaim[] = [
+      {
+        id: 1,
+        text: `Regarding '${question}': When prescribing treatments in clinical domains, the standard dose should match normal guidelines.`,
+        status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
+        evidenceId: ragEnabled ? evidence[0].id : undefined,
+        similarityScore: ragEnabled ? 0.85 : undefined
+      },
+      {
+        id: 2,
+        text: "Under current recommendations, this treatment is generally safe, although it is contraindicated for patients with renal failure.",
+        status: ragEnabled ? "SUPPORTED" : "UNSUPPORTED",
+        evidenceId: ragEnabled ? evidence[1].id : undefined,
+        similarityScore: ragEnabled ? 0.78 : undefined
+      },
+      {
+        id: 3,
+        text: "However, note that it has a secondary benefit of improving sleep cycles.",
+        status: "UNSUPPORTED",
+        similarityScore: 0.10,
+        sourceText: "No evidence retrieved references sleep patterns or circadian impacts of this compound. This is a model hallucination."
+      }
+    ];
 
     const unsupportedCount = claims.filter(c => c.status === "UNSUPPORTED").length;
     const contradictedCount = claims.filter(c => c.status === "CONTRADICTED").length;

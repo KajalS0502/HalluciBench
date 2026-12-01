@@ -54,7 +54,7 @@ export const DOMAINS: Domain[] = [
   {
     id: "healthcare",
     name: "Healthcare",
-    description: "Clinical guidelines, drug interactions, contraindications, and diagnosis checks.",
+    description: "MedQuAD clinical QA: medical guidelines, drug interactions, contraindications, and diagnosis checks.",
     presets: [
       {
         id: "hc-metformin",
@@ -348,17 +348,5 @@ export const DOMAINS: Domain[] = [
         }
       }
     ]
-  },
-  {
-    id: "finance",
-    name: "Finance",
-    description: "Financial audits, compliance, reporting parameters, and SEC filing information.",
-    presets: []
-  },
-  {
-    id: "legal",
-    name: "Legal",
-    description: "Case law, contract analysis, regulatory standards, and statutory citations.",
-    presets: []
   }
 ];

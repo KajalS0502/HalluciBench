@@ -48,10 +48,11 @@ import {
 import { cn } from "@/lib/utils";
 
 export default function BenchmarkWorkspace() {
-  const defaultPreset = DOMAINS[0]?.presets[0];
+  const healthcareDomain = DOMAINS[0];
+  const defaultPreset = healthcareDomain?.presets[0];
+  const HEALTHCARE_DOMAIN_ID = "healthcare";
 
   // Control States
-  const [selectedDomain, setSelectedDomain] = useState<string>("healthcare");
   const [selectedModels, setSelectedModels] = useState<string[]>(["phi-3-mini", "gemma-3b", "qwen-2.5-3b"]);
   const [ragEnabled, setRagEnabled] = useState<boolean>(defaultPreset?.defaultRAG ?? true);
   const [promptStrategy, setPromptStrategy] = useState<string>("zero-shot");
@@ -74,22 +75,6 @@ export default function BenchmarkWorkspace() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [activeExperiment, setActiveExperiment] = useState<Experiment | null>(null);
   const [activeModelTab, setActiveModelTab] = useState<string>("qwen-2.5-3b");
-
-  const currentDomainObj = DOMAINS.find(d => d.id === selectedDomain);
-
-  // Switch domain and sync default preset if available
-  const handleSelectDomain = (domainId: string) => {
-    setSelectedDomain(domainId);
-    setActiveSentenceIdReset();
-    if (domainId === "healthcare" && defaultPreset) {
-      setQuestion(defaultPreset.question);
-      setRagEnabled(defaultPreset.defaultRAG);
-    } else {
-      setQuestion("");
-    }
-  };
-
-  const setActiveSentenceIdReset = () => {};
 
   // Load Preset
   const handleLoadPreset = (preset: PresetQuery) => {
@@ -129,7 +114,7 @@ export default function BenchmarkWorkspace() {
     try {
       const result = await runComparativeBenchmarkAPI({
         question,
-        domainId: selectedDomain,
+        domainId: HEALTHCARE_DOMAIN_ID,
         modelIds: selectedModels,
         ragEnabled
       });
@@ -182,7 +167,7 @@ export default function BenchmarkWorkspace() {
             Experiment Workspace
           </h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            Configure factuality checkpoints, run real-time audits, and inspect sentence alignments.
+            Configure Healthcare (MedQuAD) factuality checkpoints, run real-time NLI audits, and inspect claim alignments.
           </p>
         </div>
         {activeExperiment && !isRunning && (
@@ -213,24 +198,14 @@ export default function BenchmarkWorkspace() {
             </CardHeader>
             <CardContent className="pt-4 pb-6 flex flex-col gap-5">
               
-              {/* Domain Selector */}
+              {/* Active Domain (Healthcare-only) */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Domain</label>
-                <div className="grid grid-cols-3 gap-1 bg-secondary/40 p-1 rounded-lg border border-border">
-                  {DOMAINS.map((d) => (
-                    <button
-                      key={d.id}
-                      onClick={() => handleSelectDomain(d.id)}
-                      className={cn(
-                        "py-1.5 px-1 text-xs rounded transition-all",
-                        selectedDomain === d.id 
-                          ? "bg-card text-foreground font-semibold shadow-sm border border-border" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/20"
-                      )}
-                    >
-                      {d.name}
-                    </button>
-                  ))}
+                <div className="flex items-center justify-between px-3 py-2 rounded-lg border border-border bg-secondary/30 text-xs">
+                  <span className="font-semibold text-foreground">Healthcare (MedQuAD)</span>
+                  <Badge variant="outline" className="text-[10px] font-mono text-emerald-500 border-emerald-500/30 bg-emerald-500/10">
+                    Medical QA
+                  </Badge>
                 </div>
               </div>
 
@@ -297,11 +272,11 @@ export default function BenchmarkWorkspace() {
               </div>
 
               {/* Presets List */}
-              {currentDomainObj && currentDomainObj.presets.length > 0 && (
+              {healthcareDomain && healthcareDomain.presets.length > 0 && (
                 <div className="flex flex-col gap-1.5 border-t border-border/40 pt-4">
                   <label className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Presets</label>
                   <div className="flex flex-col gap-1">
-                    {currentDomainObj.presets.map((preset) => (
+                    {healthcareDomain.presets.map((preset) => (
                       <button
                         key={preset.id}
                         onClick={() => handleLoadPreset(preset)}
@@ -317,16 +292,12 @@ export default function BenchmarkWorkspace() {
 
               {/* Question Text Area */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Research Inquiry</label>
+                <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Medical Research Inquiry</label>
                 <textarea
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   disabled={isRunning}
-                  placeholder={
-                    selectedDomain === "healthcare" 
-                      ? "Enter medical inquiry..." 
-                      : `Enter domain-specific ${selectedDomain} query...`
-                  }
+                  placeholder="Enter medical inquiry..."
                   rows={4}
                   className="w-full text-xs bg-card border border-border p-2 rounded-md text-foreground focus:outline-none focus:ring-1 focus:ring-emerald-500 resize-none leading-relaxed"
                 />

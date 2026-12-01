@@ -32,7 +32,7 @@ export default function Home() {
     {
       icon: Cpu,
       title: "Optimized for SLMs",
-      description: "Tailored specifically for resource-efficient models (1B to 7B parameters) such as Phi-3, Gemma, and Qwen, highlighting weaknesses in domain-specific tasks."
+      description: "Tailored specifically for resource-efficient models (1B to 7B parameters) such as Phi-3, Gemma, and Qwen, highlighting weaknesses in clinical medical QA tasks."
     },
     {
       icon: Search,
@@ -52,7 +52,7 @@ export default function Home() {
     {
       icon: Lock,
       title: "Privacy and Edge-First",
-      description: "Built to accommodate local model hosting and closed-network deployments, protecting sensitive clinical and proprietary documents."
+      description: "Built to accommodate local model hosting and closed-network deployments, protecting sensitive clinical and patient-care documents."
     },
     {
       icon: Zap,
@@ -101,7 +101,7 @@ export default function Home() {
           variants={itemVariants}
           className="mt-6 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto"
         >
-          A modular, research-oriented evaluation sandbox built to dissect, track, and score factuality in SLMs (Phi-3, Gemma, Qwen) performing clinical and domain-specific tasks.
+          A modular, research-oriented evaluation sandbox built to dissect, track, and score factuality in SLMs (Phi-3, Gemma, Qwen) performing Healthcare (MedQuAD) clinical tasks.
         </motion.p>
         
         <motion.div 
@@ -214,7 +214,7 @@ export default function Home() {
         <div className="max-w-2xl">
           <h2 className="text-2xl font-bold text-foreground">Why HalluciBench?</h2>
           <p className="text-sm mt-3 text-muted-foreground leading-relaxed">
-            Standard benchmarks (e.g. MMLU, GSM8k) evaluate general knowledge, which fails to capture a model&apos;s tendency to write highly plausible hallucinations in niche sectors. In healthcare, an unsupported claim about medication timings can have critical consequences. We address this gap by compiling evidence-tied datasets targeting low-parameter edge devices.
+            Standard benchmarks (e.g. MMLU, GSM8k) evaluate general knowledge, which fails to capture a model&apos;s tendency to write highly plausible hallucinations in healthcare. An unsupported medical claim about diagnoses or medication timings can have critical consequences. We address this gap by evaluating edge-ready SLMs against evidence-grounded MedQuAD clinical datasets.
           </p>
           <div className="mt-6">
             <Link 

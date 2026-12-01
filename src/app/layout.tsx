@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "HalluciBench - SLM Hallucination Benchmarking Framework",
-  description: "An evaluation and benchmarking framework for Small Language Models running domain-specific RAG tasks.",
+  description: "An evaluation and benchmarking framework for Small Language Models running Healthcare (MedQuAD) RAG tasks.",
 };
 
 export default function RootLayout({

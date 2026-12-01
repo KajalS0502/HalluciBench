@@ -19,7 +19,7 @@ export default function AboutPage() {
     {
       num: "02",
       title: "Knowledge Context Retrieval",
-      desc: "Queries the local veterinary or clinical vector index using dense embeddings, fetching top-K medically certified document fragments."
+      desc: "Queries the local clinical MedQuAD vector index using dense embeddings, fetching top-K medically grounded document fragments."
     },
     {
       num: "03",
@@ -53,16 +53,16 @@ export default function AboutPage() {
           Methodology & Evaluation Pipeline
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Scientific framework details, math models, and logical pipelines defining HalluciBench.
+          Scientific framework details, NLI verification formulas, and pipeline architecture for HalluciBench Healthcare (MedQuAD).
         </p>
       </div>
 
       {/* Abstract Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <div className="flex flex-col justify-center">
-          <h2 className="text-xl font-bold text-foreground">Evaluating SLMs in Specialized Tasks</h2>
+          <h2 className="text-xl font-bold text-foreground">Evaluating SLMs in Healthcare</h2>
           <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
-            Deploying resource-constrained Small Language Models (SLMs) on consumer-grade hardware or edge devices is highly advantageous for data privacy and operation costs. However, smaller models suffer from reduced parametric knowledge capacity, causing heightened hallucination rates when responding to complex domain-specific prompts.
+            Deploying resource-constrained Small Language Models (SLMs) on consumer-grade hardware or edge devices is highly advantageous for data privacy and operation costs. However, smaller models suffer from reduced parametric knowledge capacity, causing heightened hallucination rates when responding to complex clinical and medical prompts.
           </p>
           <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
             **HalluciBench** is designed to measure and visualize this deficit. By integrating Retrieval-Augmented Generation (RAG) and sentence-level Natural Language Inference (NLI), we provide a robust playground interface to trace where models fail, and how prompt mitigation strategies (like Chain-of-Thought or In-Context Few-Shot learning) reduce factual leaks.
@@ -119,7 +119,7 @@ export default function AboutPage() {
                 <span className="text-[9px] font-bold text-muted-foreground font-mono leading-none">INPUT</span>
                 <span className="text-xs font-bold text-foreground">User Query</span>
               </div>
-              <span className="text-[10px] text-muted-foreground font-mono">Domain: Healthcare</span>
+              <span className="text-[10px] text-muted-foreground font-mono">Domain: Healthcare (MedQuAD)</span>
             </div>
 
             <ArrowRight className="h-5 w-5 text-muted-foreground/40" />

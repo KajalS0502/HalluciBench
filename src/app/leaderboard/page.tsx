@@ -133,7 +133,7 @@ export default function LeaderboardPage() {
           Model Leaderboard & Analytics
         </h1>
         <p className="mt-1.5 text-sm text-muted-foreground">
-          Compare evaluated Small Language Models across latency budgets, logical accuracy, and hallucination trade-offs.
+          Compare evaluated Small Language Models on Healthcare (MedQuAD) tasks across latency budgets, faithfulness, and hallucination trade-offs.
         </p>
       </div>
 
