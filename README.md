@@ -312,9 +312,4 @@ All 4,800 benchmark evaluations were executed with identical frozen evaluator se
 
 ---
 
-## Limitations & Reproducibility Notes
 
-1. **Large Checkpoint Distribution (`109.22 MB`)**: Because `backend/data/medquad/benchmark/full_800_checkpoint.json` (`114,528,505` bytes) exceeds GitHub's 100 MB file limit, it is excluded via `.gitignore` and distributed as a **GitHub Release** asset. All 4,800 individual evaluations are still included in the repository across `full_800_rag_off_results.json` (`45.36 MB`) and `full_800_rag_on_results.json` (`65.23 MB`).
-2. **Strict Grounding Evaluation**: Under `RAG-OFF`, claims are verified exclusively against the single MedQuAD `reference_answer`; medically true statements omitted from that reference passage are conservatively scored as `UNSUPPORTED`.
-3. **Dataset Regeneration**: Raw MedQuAD XML files (`backend/data/medquad/raw/`) and the full deduplicated intermediate dump (`backend/data/medquad/processed/medquad_all_processed.json`) are excluded from Git and can be regenerated at any time by running `python -m scripts.prepare_medquad` from `backend/`.
-4. **Domain Scope**: While the UI exposes Healthcare, Finance, and Legal selectors for interactive experimentation, the 800-question empirical benchmark specifically evaluates the **Healthcare (MedQuAD)** corpus.
